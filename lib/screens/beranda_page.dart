@@ -21,13 +21,19 @@ class BerandaPage extends StatelessWidget {
         backgroundColor: kBgDark,
         appBar: AppBar(
           automaticallyImplyLeading: false,
-          title: Text('MOVITIME', style: displayFont(fontSize: 26, color: kGold)),
+          title: Text(
+            'MOVITIME',
+            style: displayFont(fontSize: 26, color: kGold),
+          ),
           actions: [
             ValueListenableBuilder<bool>(
               valueListenable: isDarkModeNotifier,
               builder: (context, dark, child) {
                 return IconButton(
-                  icon: Icon(dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded, color: kGold),
+                  icon: Icon(
+                    dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+                    color: kGold,
+                  ),
                   tooltip: dark ? 'Ganti ke Light Mode' : 'Ganti ke Dark Mode',
                   onPressed: toggleTheme,
                 );
@@ -49,7 +55,12 @@ class BerandaPage extends StatelessWidget {
           ),
         ),
         body: const TabBarView(
-          children: [_SedangTayangTab(), _GaleriTab(), _TrailerTab(), _TentangTab()],
+          children: [
+            _SedangTayangTab(),
+            _GaleriTab(),
+            _TrailerTab(),
+            _TentangTab(),
+          ],
         ),
       ),
     );
@@ -60,13 +71,21 @@ void _openDetail(BuildContext context, Movie movie) {
   showModalBottomSheet(
     context: context,
     backgroundColor: kSurface,
-    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+    ),
     builder: (context) => _MovieDetailSheet(movie: movie),
   );
 }
 
 // Context menu — bisa dipanggil dari long-press, klik kanan, atau tombol titik tiga.
-void _contextMenuFilm(BuildContext context, Offset posisi, Movie movie, Set<String> favorit, VoidCallback onFavoritToggle) async {
+void _contextMenuFilm(
+  BuildContext context,
+  Offset posisi,
+  Movie movie,
+  Set<String> favorit,
+  VoidCallback onFavoritToggle,
+) async {
   final isFav = favorit.contains(movie.title);
   final pilihan = await showMenu<String>(
     context: context,
@@ -78,9 +97,16 @@ void _contextMenuFilm(BuildContext context, Offset posisi, Movie movie, Set<Stri
         value: 'favorit',
         child: Row(
           children: [
-            Icon(isFav ? Icons.favorite_rounded : Icons.favorite_border_rounded, color: kGold, size: 18),
+            Icon(
+              isFav ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+              color: kGold,
+              size: 18,
+            ),
             const SizedBox(width: 10),
-            Text(isFav ? 'Hapus dari Favorit' : 'Tambah ke Favorit', style: bodyFont(color: kCream, fontSize: 13)),
+            Text(
+              isFav ? 'Hapus dari Favorit' : 'Tambah ke Favorit',
+              style: bodyFont(color: kCream, fontSize: 13),
+            ),
           ],
         ),
       ),
@@ -113,13 +139,24 @@ void _contextMenuFilm(BuildContext context, Offset posisi, Movie movie, Set<Stri
     onFavoritToggle();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(isFav ? '${movie.title} dihapus dari favorit' : '${movie.title} ditambahkan ke favorit', style: bodyFont(color: kCream)),
+        content: Text(
+          isFav
+              ? '${movie.title} dihapus dari favorit'
+              : '${movie.title} ditambahkan ke favorit',
+          style: bodyFont(color: kCream),
+        ),
         backgroundColor: kSurfaceAlt,
       ),
     );
   } else if (pilihan == 'share') {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Tautan "${movie.title}" berhasil disalin', style: bodyFont(color: kCream)), backgroundColor: kSurfaceAlt),
+      SnackBar(
+        content: Text(
+          'Tautan "${movie.title}" berhasil disalin',
+          style: bodyFont(color: kCream),
+        ),
+        backgroundColor: kSurfaceAlt,
+      ),
     );
   } else if (pilihan == 'detail') {
     _openDetail(context, movie);
@@ -146,12 +183,17 @@ class _MenuDotButton extends StatelessWidget {
       builder: (btnContext) => GestureDetector(
         onTap: () {
           final box = btnContext.findRenderObject() as RenderBox;
-          final pos = box.localToGlobal(Offset(box.size.width / 2, box.size.height / 2));
+          final pos = box.localToGlobal(
+            Offset(box.size.width / 2, box.size.height / 2),
+          );
           _contextMenuFilm(context, pos, movie, favorit, onFavoritToggle);
         },
         child: Container(
           padding: const EdgeInsets.all(6),
-          decoration: BoxDecoration(color: Colors.black.withOpacity(0.55), shape: BoxShape.circle),
+          decoration: BoxDecoration(
+            color: Colors.black.withOpacity(0.55),
+            shape: BoxShape.circle,
+          ),
           child: Icon(Icons.more_vert_rounded, color: Colors.white, size: size),
         ),
       ),
@@ -180,18 +222,23 @@ class _SedangTayangTabState extends State<_SedangTayangTab> {
 
   List<Movie> get _filmTerfilter {
     if (_genreTerpilih.isEmpty) return nowShowingMovies;
-    return nowShowingMovies.where((m) => m.genres.any((g) => _genreTerpilih.contains(g))).toList();
+    return nowShowingMovies
+        .where((m) => m.genres.any((g) => _genreTerpilih.contains(g)))
+        .toList();
   }
 
   VoidCallback _toggleFavorit(Movie movie) {
     return () => setState(() {
-          _favorit.contains(movie.title) ? _favorit.remove(movie.title) : _favorit.add(movie.title);
-        });
+      _favorit.contains(movie.title)
+          ? _favorit.remove(movie.title)
+          : _favorit.add(movie.title);
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    final featured = [...nowShowingMovies]..sort((a, b) => b.rating.compareTo(a.rating));
+    final featured = [...nowShowingMovies]
+      ..sort((a, b) => b.rating.compareTo(a.rating));
     final topThree = featured.take(3).toList();
     final filmList = _filmTerfilter;
 
@@ -200,7 +247,14 @@ class _SedangTayangTabState extends State<_SedangTayangTab> {
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
-            child: Text('FILM UNGGULAN', style: bodyFont(color: kGold, weight: FontWeight.w700, fontSize: 12)),
+            child: Text(
+              'FILM UNGGULAN',
+              style: bodyFont(
+                color: kGold,
+                weight: FontWeight.w700,
+                fontSize: 12,
+              ),
+            ),
           ),
         ),
         SliverToBoxAdapter(
@@ -214,10 +268,20 @@ class _SedangTayangTabState extends State<_SedangTayangTab> {
                 return Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   child: GestureDetector(
-                    onLongPressStart: (details) =>
-                        _contextMenuFilm(context, details.globalPosition, movie, _favorit, _toggleFavorit(movie)),
-                    onSecondaryTapDown: (details) =>
-                        _contextMenuFilm(context, details.globalPosition, movie, _favorit, _toggleFavorit(movie)),
+                    onLongPressStart: (details) => _contextMenuFilm(
+                      context,
+                      details.globalPosition,
+                      movie,
+                      _favorit,
+                      _toggleFavorit(movie),
+                    ),
+                    onSecondaryTapDown: (details) => _contextMenuFilm(
+                      context,
+                      details.globalPosition,
+                      movie,
+                      _favorit,
+                      _toggleFavorit(movie),
+                    ),
                     child: TapScale(
                       onTap: () => _openDetail(context, movie),
                       child: ClipRRect(
@@ -229,41 +293,90 @@ class _SedangTayangTabState extends State<_SedangTayangTab> {
                             DecoratedBox(
                               decoration: BoxDecoration(
                                 gradient: LinearGradient(
-                                  begin: Alignment.topCenter, end: Alignment.bottomCenter,
-                                  colors: [Colors.transparent, kBgDark.withOpacity(0.9)],
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  colors: [
+                                    Colors.transparent,
+                                    kBgDark.withOpacity(0.9),
+                                  ],
                                 ),
                               ),
                             ),
                             if (_favorit.contains(movie.title))
                               Positioned(
-                                top: 10, right: 46,
+                                top: 10,
+                                right: 46,
                                 child: Container(
                                   padding: const EdgeInsets.all(6),
-                                  decoration: BoxDecoration(color: Colors.black.withOpacity(0.55), shape: BoxShape.circle),
-                                  child: const Icon(Icons.favorite_rounded, color: kGold, size: 16),
+                                  decoration: BoxDecoration(
+                                    color: Colors.black.withOpacity(0.55),
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: const Icon(
+                                    Icons.favorite_rounded,
+                                    color: kGold,
+                                    size: 16,
+                                  ),
                                 ),
                               ),
                             Positioned(
-                              top: 10, right: 10,
-                              child: _MenuDotButton(movie: movie, favorit: _favorit, onFavoritToggle: _toggleFavorit(movie)),
+                              top: 10,
+                              right: 10,
+                              child: _MenuDotButton(
+                                movie: movie,
+                                favorit: _favorit,
+                                onFavoritToggle: _toggleFavorit(movie),
+                              ),
                             ),
                             Positioned(
-                              left: 16, right: 16, bottom: 16,
+                              left: 16,
+                              right: 16,
+                              bottom: 16,
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                                    decoration: BoxDecoration(color: kGold, borderRadius: BorderRadius.circular(6)),
-                                    child: Text('UNGGULAN', style: bodyFont(color: kBgDark, fontSize: 9, weight: FontWeight.w800)),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 3,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: kGold,
+                                      borderRadius: BorderRadius.circular(6),
+                                    ),
+                                    child: Text(
+                                      'UNGGULAN',
+                                      style: bodyFont(
+                                        color: kBgDark,
+                                        fontSize: 9,
+                                        weight: FontWeight.w800,
+                                      ),
+                                    ),
                                   ),
                                   const SizedBox(height: 8),
-                                  Text(movie.title.toUpperCase(), style: displayFont(fontSize: 20, color: kCream)),
+                                  Text(
+                                    movie.title.toUpperCase(),
+                                    style: displayFont(
+                                      fontSize: 20,
+                                      color: kCream,
+                                    ),
+                                  ),
                                   Row(
                                     children: [
-                                      const Icon(Icons.star_rounded, color: kGold, size: 14),
+                                      const Icon(
+                                        Icons.star_rounded,
+                                        color: kGold,
+                                        size: 14,
+                                      ),
                                       const SizedBox(width: 4),
-                                      Text('${movie.rating}', style: bodyFont(color: kGold, fontSize: 11, weight: FontWeight.w700)),
+                                      Text(
+                                        '${movie.rating}',
+                                        style: bodyFont(
+                                          color: kGold,
+                                          fontSize: 11,
+                                          weight: FontWeight.w700,
+                                        ),
+                                      ),
                                     ],
                                   ),
                                 ],
@@ -286,13 +399,26 @@ class _SedangTayangTabState extends State<_SedangTayangTab> {
             padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
             child: Row(
               children: [
-                Text('FILTER GENRE', style: bodyFont(color: kGold, weight: FontWeight.w700, fontSize: 12)),
+                Text(
+                  'FILTER GENRE',
+                  style: bodyFont(
+                    color: kGold,
+                    weight: FontWeight.w700,
+                    fontSize: 12,
+                  ),
+                ),
                 const Spacer(),
                 if (_genreTerpilih.isNotEmpty)
                   TextButton(
                     onPressed: () => setState(() => _genreTerpilih.clear()),
-                    style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(0, 0)),
-                    child: Text('Reset', style: bodyFont(color: kMuted, fontSize: 11)),
+                    style: TextButton.styleFrom(
+                      padding: EdgeInsets.zero,
+                      minimumSize: const Size(0, 0),
+                    ),
+                    child: Text(
+                      'Reset',
+                      style: bodyFont(color: kMuted, fontSize: 11),
+                    ),
                   ),
               ],
             ),
@@ -312,33 +438,52 @@ class _SedangTayangTabState extends State<_SedangTayangTab> {
                 return InkWell(
                   borderRadius: BorderRadius.circular(20),
                   onTap: () => setState(() {
-                    aktif ? _genreTerpilih.remove(genre) : _genreTerpilih.add(genre);
+                    aktif
+                        ? _genreTerpilih.remove(genre)
+                        : _genreTerpilih.add(genre);
                   }),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 6,
+                    ),
                     decoration: BoxDecoration(
                       color: aktif ? kGold.withOpacity(0.12) : kSurface,
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: aktif ? kGold : Colors.transparent, width: 1.2),
+                      border: Border.all(
+                        color: aktif ? kGold : Colors.transparent,
+                        width: 1.2,
+                      ),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         SizedBox(
-                          width: 22, height: 22,
+                          width: 22,
+                          height: 22,
                           child: Checkbox(
                             value: aktif,
                             activeColor: kGold,
                             checkColor: kBgDark,
                             visualDensity: VisualDensity.compact,
-                            materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            materialTapTargetSize:
+                                MaterialTapTargetSize.shrinkWrap,
                             onChanged: (_) => setState(() {
-                              aktif ? _genreTerpilih.remove(genre) : _genreTerpilih.add(genre);
+                              aktif
+                                  ? _genreTerpilih.remove(genre)
+                                  : _genreTerpilih.add(genre);
                             }),
                           ),
                         ),
                         const SizedBox(width: 6),
-                        Text(genre, style: bodyFont(fontSize: 12, color: aktif ? kGold : kCream, weight: FontWeight.w600)),
+                        Text(
+                          genre,
+                          style: bodyFont(
+                            fontSize: 12,
+                            color: aktif ? kGold : kCream,
+                            weight: FontWeight.w600,
+                          ),
+                        ),
                         const SizedBox(width: 6),
                       ],
                     ),
@@ -353,8 +498,14 @@ class _SedangTayangTabState extends State<_SedangTayangTab> {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 18, 20, 8),
             child: Text(
-              _genreTerpilih.isEmpty ? 'SEMUA FILM' : 'HASIL FILTER (${filmList.length})',
-              style: bodyFont(color: kGold, weight: FontWeight.w700, fontSize: 12),
+              _genreTerpilih.isEmpty
+                  ? 'SEMUA FILM'
+                  : 'HASIL FILTER (${filmList.length})',
+              style: bodyFont(
+                color: kGold,
+                weight: FontWeight.w700,
+                fontSize: 12,
+              ),
             ),
           ),
         ),
@@ -366,9 +517,16 @@ class _SedangTayangTabState extends State<_SedangTayangTab> {
               child: Center(
                 child: Column(
                   children: [
-                    Icon(Icons.movie_filter_outlined, color: kMuted.withOpacity(0.5), size: 40),
+                    Icon(
+                      Icons.movie_filter_outlined,
+                      color: kMuted.withOpacity(0.5),
+                      size: 40,
+                    ),
                     const SizedBox(height: 10),
-                    Text('Tidak ada film untuk genre ini', style: bodyFont(color: kMuted, fontSize: 12)),
+                    Text(
+                      'Tidak ada film untuk genre ini',
+                      style: bodyFont(color: kMuted, fontSize: 12),
+                    ),
                   ],
                 ),
               ),
@@ -378,45 +536,66 @@ class _SedangTayangTabState extends State<_SedangTayangTab> {
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
             sliver: SliverList(
-              delegate: SliverChildBuilderDelegate(
-                (context, index) {
-                  final movie = filmList[index];
-                  return StaggeredFadeIn(
-                    index: index,
-                    child: Padding(
-                      padding: const EdgeInsets.only(bottom: 16),
-                      child: GestureDetector(
-                        onLongPressStart: (details) =>
-                            _contextMenuFilm(context, details.globalPosition, movie, _favorit, _toggleFavorit(movie)),
-                        onSecondaryTapDown: (details) =>
-                            _contextMenuFilm(context, details.globalPosition, movie, _favorit, _toggleFavorit(movie)),
-                        child: Stack(
-                          children: [
-                            TapScale(
-                              onTap: () => _openDetail(context, movie),
-                              child: TicketStubCard(movie: movie),
-                            ),
-                            if (_favorit.contains(movie.title))
-                              Positioned(
-                                top: 8, right: 40,
-                                child: Container(
-                                  padding: const EdgeInsets.all(5),
-                                  decoration: BoxDecoration(color: Colors.black.withOpacity(0.55), shape: BoxShape.circle),
-                                  child: const Icon(Icons.favorite_rounded, color: kGold, size: 14),
+              delegate: SliverChildBuilderDelegate((context, index) {
+                final movie = filmList[index];
+                return StaggeredFadeIn(
+                  index: index,
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: GestureDetector(
+                      onLongPressStart: (details) => _contextMenuFilm(
+                        context,
+                        details.globalPosition,
+                        movie,
+                        _favorit,
+                        _toggleFavorit(movie),
+                      ),
+                      onSecondaryTapDown: (details) => _contextMenuFilm(
+                        context,
+                        details.globalPosition,
+                        movie,
+                        _favorit,
+                        _toggleFavorit(movie),
+                      ),
+                      child: Stack(
+                        children: [
+                          TapScale(
+                            onTap: () => _openDetail(context, movie),
+                            child: TicketStubCard(movie: movie),
+                          ),
+                          if (_favorit.contains(movie.title))
+                            Positioned(
+                              top: 8,
+                              right: 40,
+                              child: Container(
+                                padding: const EdgeInsets.all(5),
+                                decoration: BoxDecoration(
+                                  color: Colors.black.withOpacity(0.55),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: const Icon(
+                                  Icons.favorite_rounded,
+                                  color: kGold,
+                                  size: 14,
                                 ),
                               ),
-                            Positioned(
-                              top: 8, right: 8,
-                              child: _MenuDotButton(movie: movie, favorit: _favorit, onFavoritToggle: _toggleFavorit(movie), size: 14),
                             ),
-                          ],
-                        ),
+                          Positioned(
+                            top: 8,
+                            right: 8,
+                            child: _MenuDotButton(
+                              movie: movie,
+                              favorit: _favorit,
+                              onFavoritToggle: _toggleFavorit(movie),
+                              size: 14,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  );
-                },
-                childCount: filmList.length,
-              ),
+                  ),
+                );
+              }, childCount: filmList.length),
             ),
           ),
       ],
@@ -440,17 +619,26 @@ class _MovieDetailSheet extends StatelessWidget {
             child: Container(
               width: 40,
               height: 4,
-              decoration: BoxDecoration(color: kMuted.withOpacity(0.4), borderRadius: BorderRadius.circular(4)),
+              decoration: BoxDecoration(
+                color: kMuted.withOpacity(0.4),
+                borderRadius: BorderRadius.circular(4),
+              ),
             ),
           ),
           const SizedBox(height: 18),
-          Text(movie.title.toUpperCase(), style: displayFont(fontSize: 26, color: kCream)),
+          Text(
+            movie.title.toUpperCase(),
+            style: displayFont(fontSize: 26, color: kCream),
+          ),
           const SizedBox(height: 8),
           Row(
             children: [
               const Icon(Icons.star_rounded, color: kGold, size: 18),
               const SizedBox(width: 4),
-              Text('${movie.rating}', style: bodyFont(color: kGold, weight: FontWeight.w700)),
+              Text(
+                '${movie.rating}',
+                style: bodyFont(color: kGold, weight: FontWeight.w700),
+              ),
               const SizedBox(width: 14),
               Icon(Icons.schedule_rounded, color: kMuted, size: 16),
               const SizedBox(width: 4),
@@ -458,7 +646,13 @@ class _MovieDetailSheet extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 14),
-          Text(movie.synopsis, style: bodyFont(color: kCream, fontSize: 13.5).copyWith(height: 1.5)),
+          Text(
+            movie.synopsis,
+            style: bodyFont(
+              color: kCream,
+              fontSize: 13.5,
+            ).copyWith(height: 1.5),
+          ),
           const SizedBox(height: 22),
           SizedBox(
             width: double.infinity,
@@ -467,13 +661,25 @@ class _MovieDetailSheet extends StatelessWidget {
                 backgroundColor: kGold,
                 foregroundColor: kBgDark,
                 padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
               onPressed: () {
                 Navigator.pop(context);
-                Navigator.push(context, fadeScaleRoute(BookingFlowPage(movie: movie)));
+                Navigator.push(
+                  context,
+                  fadeScaleRoute(BookingFlowPage(movie: movie)),
+                );
               },
-              child: Text('PESAN TIKET', style: bodyFont(color: kBgDark, weight: FontWeight.w800, fontSize: 13)),
+              child: Text(
+                'PESAN TIKET',
+                style: bodyFont(
+                  color: kBgDark,
+                  weight: FontWeight.w800,
+                  fontSize: 13,
+                ),
+              ),
             ),
           ),
         ],
@@ -511,19 +717,29 @@ class _GaleriTab extends StatelessWidget {
                   right: 0,
                   bottom: 0,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 6,
+                    ),
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [Colors.transparent, Colors.black.withOpacity(0.85)],
+                        colors: [
+                          Colors.transparent,
+                          Colors.black.withOpacity(0.85),
+                        ],
                       ),
                     ),
                     child: Text(
                       movie.title,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: bodyFont(fontSize: 10.5, color: kCream, weight: FontWeight.w700),
+                      style: bodyFont(
+                        fontSize: 10.5,
+                        color: kCream,
+                        weight: FontWeight.w700,
+                      ),
                     ),
                   ),
                 ),
@@ -553,17 +769,28 @@ class _TrailerTab extends StatelessWidget {
               context: context,
               backgroundColor: kSurface,
               isScrollControlled: true,
-              shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+              shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+              ),
               builder: (context) => _TrailerPlayerSheet(movie: movie),
             );
           },
           child: Container(
-            decoration: BoxDecoration(color: kSurface, borderRadius: BorderRadius.circular(14)),
+            decoration: BoxDecoration(
+              color: kSurface,
+              borderRadius: BorderRadius.circular(14),
+            ),
             child: Row(
               children: [
                 ClipRRect(
-                  borderRadius: const BorderRadius.horizontal(left: Radius.circular(14)),
-                  child: SizedBox(width: 90, height: 110, child: MoviePoster(movie: movie)),
+                  borderRadius: const BorderRadius.horizontal(
+                    left: Radius.circular(14),
+                  ),
+                  child: SizedBox(
+                    width: 90,
+                    height: 110,
+                    child: MoviePoster(movie: movie),
+                  ),
                 ),
                 Expanded(
                   child: Padding(
@@ -571,10 +798,19 @@ class _TrailerTab extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(movie.title, style: bodyFont(fontSize: 14, color: kCream, weight: FontWeight.w700)),
+                        Text(
+                          movie.title,
+                          style: bodyFont(
+                            fontSize: 14,
+                            color: kCream,
+                            weight: FontWeight.w700,
+                          ),
+                        ),
                         const SizedBox(height: 4),
                         Text(
-                          movie.trailerAsset != null ? 'Trailer resmi • Video asli' : 'Trailer resmi • 2:14',
+                          movie.trailerAsset != null
+                              ? 'Trailer resmi • Video asli'
+                              : 'Trailer resmi • 2:14',
                           style: bodyFont(fontSize: 11, color: kMuted),
                         ),
                       ],
@@ -584,8 +820,15 @@ class _TrailerTab extends StatelessWidget {
                 Container(
                   margin: const EdgeInsets.only(right: 14),
                   padding: const EdgeInsets.all(10),
-                  decoration: const BoxDecoration(color: kGold, shape: BoxShape.circle),
-                  child: const Icon(Icons.play_arrow_rounded, color: Colors.black, size: 20),
+                  decoration: const BoxDecoration(
+                    color: kGold,
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    Icons.play_arrow_rounded,
+                    color: Colors.black,
+                    size: 20,
+                  ),
                 ),
               ],
             ),
@@ -642,8 +885,12 @@ class _TrailerPlayerSheetState extends State<_TrailerPlayerSheet> {
         children: [
           Center(
             child: Container(
-              width: 40, height: 4,
-              decoration: BoxDecoration(color: kMuted.withOpacity(0.4), borderRadius: BorderRadius.circular(4)),
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                color: kMuted.withOpacity(0.4),
+                borderRadius: BorderRadius.circular(4),
+              ),
             ),
           ),
           const SizedBox(height: 18),
@@ -655,37 +902,74 @@ class _TrailerPlayerSheetState extends State<_TrailerPlayerSheet> {
                   children: [
                     ClipRRect(
                       borderRadius: BorderRadius.circular(16),
-                      child: SizedBox(height: 200, width: double.infinity, child: MoviePoster(movie: widget.movie)),
+                      child: SizedBox(
+                        height: 200,
+                        width: double.infinity,
+                        child: MoviePoster(movie: widget.movie),
+                      ),
                     ),
                     DecoratedBox(
-                      decoration: BoxDecoration(color: Colors.black.withOpacity(0.35), borderRadius: BorderRadius.circular(16)),
-                      child: const SizedBox(height: 200, width: double.infinity),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withOpacity(0.35),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: const SizedBox(
+                        height: 200,
+                        width: double.infinity,
+                      ),
                     ),
                     GestureDetector(
                       onTap: _togglePlay,
                       child: Container(
                         padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(color: kGold, shape: BoxShape.circle, boxShadow: [
-                          BoxShadow(color: kGold.withOpacity(0.5), blurRadius: 20, spreadRadius: 2),
-                        ]),
-                        child: Icon(isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded, color: kBgDark, size: 34),
+                        decoration: BoxDecoration(
+                          color: kGold,
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: kGold.withOpacity(0.5),
+                              blurRadius: 20,
+                              spreadRadius: 2,
+                            ),
+                          ],
+                        ),
+                        child: Icon(
+                          isPlaying
+                              ? Icons.pause_rounded
+                              : Icons.play_arrow_rounded,
+                          color: kBgDark,
+                          size: 34,
+                        ),
                       ),
                     ),
                   ],
                 ),
 
           const SizedBox(height: 16),
-          Text(widget.movie.title.toUpperCase(), style: displayFont(fontSize: 20, color: kCream)),
           Text(
-            widget.movie.trailerAsset != null ? 'Trailer resmi' : 'Trailer resmi • 2:14',
+            widget.movie.title.toUpperCase(),
+            style: displayFont(fontSize: 20, color: kCream),
+          ),
+          Text(
+            widget.movie.trailerAsset != null
+                ? 'Trailer resmi'
+                : 'Trailer resmi • 2:14',
             style: bodyFont(color: kMuted, fontSize: 11.5),
           ),
 
           if (widget.movie.trailerAsset == null) ...[
             const SizedBox(height: 12),
             SliderTheme(
-              data: SliderTheme.of(context).copyWith(activeTrackColor: kGold, inactiveTrackColor: kSurfaceAlt, thumbColor: kGold, trackHeight: 3),
-              child: Slider(value: progress, onChanged: (val) => setState(() => progress = val)),
+              data: SliderTheme.of(context).copyWith(
+                activeTrackColor: kGold,
+                inactiveTrackColor: kSurfaceAlt,
+                thumbColor: kGold,
+                trackHeight: 3,
+              ),
+              child: Slider(
+                value: progress,
+                onChanged: (val) => setState(() => progress = val),
+              ),
             ),
           ],
         ],
@@ -710,7 +994,11 @@ class _TentangTab extends StatelessWidget {
               shape: BoxShape.circle,
               border: Border.all(color: kGold, width: 2),
             ),
-            child: const Icon(Icons.local_movies_rounded, size: 44, color: kGold),
+            child: const Icon(
+              Icons.local_movies_rounded,
+              size: 44,
+              color: kGold,
+            ),
           ),
           const SizedBox(height: 20),
           Text('MOVITIME', style: displayFont(fontSize: 30, color: kCream)),
@@ -722,8 +1010,15 @@ class _TentangTab extends StatelessWidget {
             style: bodyFont(color: kMuted, fontSize: 13).copyWith(height: 1.5),
           ),
           const SizedBox(height: 22),
-          Text('Dibuat oleh Azzahra Fajriana  •  NIM 241011701336',
-              textAlign: TextAlign.center, style: bodyFont(color: kGold, fontSize: 12, weight: FontWeight.w600)),
+          Text(
+            'Dibuat oleh Azzahra Fajriana  •  NIM -',
+            textAlign: TextAlign.center,
+            style: bodyFont(
+              color: kGold,
+              fontSize: 12,
+              weight: FontWeight.w600,
+            ),
+          ),
         ],
       ),
     );

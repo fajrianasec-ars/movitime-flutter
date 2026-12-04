@@ -104331,7 +104331,7 @@ this.a.toString
 return new A.av(B.eK,A.aV(o,B.r,B.m,B.aM,0,B.y),q)}}
 A.a3r.prototype={
 F(a){var s=null,r=A.aN(s,B.Mm,B.n,s,s,new A.aT(s,s,A.hr(B.e,2),s,s,s,B.aR),s,s,s,B.eK,s,s,s),q=$.at(),p=A.N("MOVITIME",s,s,s,s,A.cw(q.a?B.x:B.w,30),s,s,s)
-return new A.av(B.qv,A.aV(A.b([r,B.ds,p,B.bk,A.N("Aplikasi UAS Pemrograman Mobile \u2014 pesan tiket bioskop, temukan film favorit, dan cari jadwal tayang di sekitarmu.",s,s,s,s,A.X(q.a?B.u:B.v,13,B.i).lw(1.5),B.cs,s,s),B.nX,A.N("Dibuat oleh Azzahra Fajriana  \u2022  NIM 241011701336",s,s,s,s,A.X(B.e,12,B.b7),B.cs,s,s)],t.p),B.r,B.co,B.o,0,B.y),s)}}
+return new A.av(B.qv,A.aV(A.b([r,B.ds,p,B.bk,A.N("Aplikasi UAS Pemrograman Mobile \u2014 pesan tiket bioskop, temukan film favorit, dan cari jadwal tayang di sekitarmu.",s,s,s,s,A.X(q.a?B.u:B.v,13,B.i).lw(1.5),B.cs,s,s),B.nX,A.N("Dibuat oleh Azzahra Fajriana  \u2022  NIM -",s,s,s,s,A.X(B.e,12,B.b7),B.cs,s,s)],t.p),B.r,B.co,B.o,0,B.y),s)}}
 A.v5.prototype={
 a1(){var s=A.SD(0,1),r=$.af()
 return new A.HR(s,new A.b6(null,t.am),new A.fu(B.ca,r),new A.fu(B.ca,r),A.b(["Jadwal","Kursi","Akun","Konfirmasi"],t.s))}}
@@ -105227,7 +105227,7 @@ l=m.a
 j=l?B.U:B.k
 h=A.N("AZZAHRA FAJRIANA",n,n,n,n,A.cw(l?B.x:B.w,20),n,n,n)
 l=A.N("Sistem Informasi",n,n,n,n,A.X(m.a?B.u:B.v,13,B.i),n,n,n)
-r=A.N("NIM: 241011701336",n,n,n,n,A.X(m.a?B.u:B.v,11.5,B.i),n,n,n)
+r=A.N("NIM: -",n,n,n,n,A.X(m.a?B.u:B.v,11.5,B.i),n,n,n)
 q=A.N("Message",n,n,n,n,A.X(m.a?B.P:B.Q,12.5,B.K),n,n,n)
 p=m.a?B.P:B.Q
 j=A.aN(n,A.aV(A.b([B.a64,B.bU,h,B.fp,l,r,B.d1,A.bg(A.b([A.aL7(B.M2,q,new A.aC0(o),A.kG(n,n,B.e,n,n,n,n,n,n,p,n,n,B.qt,n,new A.bS(A.aM(20),B.t),n,n,n,n,n)),B.bc,A.aRi(B.Mt,A.N("Follow",n,n,n,n,A.X(B.e,12.5,B.K),n,n,n),new A.aC1(o),A.aLJ(n,n,n,n,n,n,n,n,n,B.e,n,n,B.qt,n,new A.bS(A.aM(20),B.t),B.p1,n,n,n,n))],s),B.r,B.co,B.o,0,n)],s),B.r,B.m,B.o,0,B.y),B.n,j,n,n,n,n,n,B.JU,n,n,1/0)
@@ -105237,7 +105237,7 @@ r=m.a?B.u:B.v
 r=A.aN(n,n,B.n,A.Z(64,r.m()>>>16&255,r.m()>>>8&255,r.m()&255),n,n,n,50,n,n,n,n,1)
 q=o.LG("100","Following")
 m=m.a?B.u:B.v
-return A.eE(i,k,A.ll(A.aV(A.b([j,A.aN(n,A.bg(A.b([h,r,q,A.aN(n,n,B.n,A.Z(64,m.m()>>>16&255,m.m()>>>8&255,m.m()&255),n,n,n,50,n,n,n,n,1),o.LG("76","Friends")],s),B.r,B.m,B.o,0,n),B.n,l,n,n,n,n,n,B.eH,n,n,n),new A.av(B.bQ,A.aV(A.b([o.CB("Data Akademik"),B.ek,o.WB(A.b([o.tp(B.Lv,"Mata Kuliah","Mobile Programming"),o.tp(B.Lh,"Dosen","Yudi Permana"),o.tp(B.Ll,"Universitas","Pamulan")],s)),B.ei,o.CB("Data Mahasiswa"),B.ek,o.WB(A.b([o.tp(B.Lm,"Nama Lengkap","Azzahra Fajriana"),o.tp(B.Lk,"NIM","241011701336"),o.tp(B.Lr,"Asal","Tangerang")],s)),B.ei,o.CB("Minat"),B.bk,A.bg(A.b([o.KL(B.Lu,"UI/UX"),B.bc,o.KL(B.Lo,"Front End"),B.bc,o.KL(B.Lp,"Back End")],s),B.r,B.m,B.o,0,n),B.ei,o.CB("Skills"),B.bk,A.HA(A.b([o.tG("Flutter"),o.tG("Dart"),o.tG("Firebase"),o.tG("REST API"),o.tG("Git"),o.tG("Figma")],s),8,8),B.XO],s),B.Z,B.m,B.o,0,B.y),n)],s),B.r,B.m,B.o,0,B.y),n,B.X,n,n,n,B.a6),n)},
+return A.eE(i,k,A.ll(A.aV(A.b([j,A.aN(n,A.bg(A.b([h,r,q,A.aN(n,n,B.n,A.Z(64,m.m()>>>16&255,m.m()>>>8&255,m.m()&255),n,n,n,50,n,n,n,n,1),o.LG("76","Friends")],s),B.r,B.m,B.o,0,n),B.n,l,n,n,n,n,n,B.eH,n,n,n),new A.av(B.bQ,A.aV(A.b([o.CB("Data Akademik"),B.ek,o.WB(A.b([o.tp(B.Lv,"Mata Kuliah","Mobile Programming"),o.tp(B.Lh,"Dosen","Yudi Permana"),o.tp(B.Ll,"Universitas","Pamulan")],s)),B.ei,o.CB("Data Mahasiswa"),B.ek,o.WB(A.b([o.tp(B.Lm,"Nama Lengkap","Azzahra Fajriana"),o.tp(B.Lk,"NIM","-"),o.tp(B.Lr,"Asal","Tangerang")],s)),B.ei,o.CB("Minat"),B.bk,A.bg(A.b([o.KL(B.Lu,"UI/UX"),B.bc,o.KL(B.Lo,"Front End"),B.bc,o.KL(B.Lp,"Back End")],s),B.r,B.m,B.o,0,n),B.ei,o.CB("Skills"),B.bk,A.HA(A.b([o.tG("Flutter"),o.tG("Dart"),o.tG("Firebase"),o.tG("REST API"),o.tG("Git"),o.tG("Figma")],s),8,8),B.XO],s),B.Z,B.m,B.o,0,B.y),n)],s),B.r,B.m,B.o,0,B.y),n,B.X,n,n,n,B.a6),n)},
 wT(a,b,c){var s=null,r=A.c4(b,B.e,s,19)
 return A.mK(A.bg(A.b([r,B.bc,A.N(c,s,s,s,s,A.X($.at().a?B.x:B.w,13,B.i),s,s,s)],t.p),B.r,B.m,B.o,0,s),a,t.N)},
 am7(a){var s=this

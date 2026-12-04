@@ -54,7 +54,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   Text('AZZAHRA FAJRIANA', style: displayFont(fontSize: 20, color: kCream)),
                   const SizedBox(height: 2),
                   Text('Sistem Informasi', style: bodyFont(fontSize: 13, color: kMuted)),
-                  Text('NIM: 241011701336', style: bodyFont(fontSize: 11.5, color: kMuted)),
+                  Text('NIM: -', style: bodyFont(fontSize: 11.5, color: kMuted)),
                   const SizedBox(height: 12),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -122,7 +122,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   const SizedBox(height: 8),
                   _infoCard([
                     _infoItem(Icons.badge_outlined, 'Nama Lengkap', 'Azzahra Fajriana'),
-                    _infoItem(Icons.tag, 'NIM', '241011701336'),
+                    _infoItem(Icons.tag, 'NIM', '-'),
                     _infoItem(Icons.home_outlined, 'Asal', 'Tangerang'),
                   ]),
                   const SizedBox(height: 18),
